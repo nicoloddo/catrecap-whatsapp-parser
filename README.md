@@ -147,7 +147,7 @@ Timestamps, senders and file names are read by their shape, in any language. Sys
 
 When a sentence isn't recognized, it can end up in `other` or be read as a message. WhatsApp changes its wording over time, so expect gaps, above all in languages without hand-written patterns.
 
-To improve a language, edit `src/languages.js` (patterns) or `src/phrases.js` (sentences). Both explain their format at the top.
+To improve a language, edit `src/variants.js` (patterns) or `src/phrases.js` (sentences). Both explain their format at the top.
 
 ## How it works
 
@@ -159,7 +159,7 @@ To improve a language, edit `src/languages.js` (patterns) or `src/phrases.js` (s
 | `src/lines.js` | Splits the text into entries |
 | `src/dates.js` | Works out the date order and times |
 | `src/clock.js` | Words around the time, such as “p. m.” |
-| `src/languages.js` | Hand-written patterns |
+| `src/variants.js` | Hand-written patterns |
 | `src/rules.js` | Builds matchers from those patterns, and reads attachments |
 | `src/phrases.js` | WhatsApp's sentences in 56 languages |
 | `src/phrasebook.js` | Finds the chat's language and matches its sentences |
@@ -167,7 +167,7 @@ To improve a language, edit `src/languages.js` (patterns) or `src/phrases.js` (s
 ## Credits
 
 - The sentences in `src/phrases.js` were collected from the phrase table of [WhatsR](https://github.com/gesiscss/WhatsR) (GPL-3) and rearranged in December 2026.
-- Some English and Italian wording in `src/languages.js` came from [WhosApp](https://github.com/Bugged-Out-unisa/WhosApp) (GPL-3).
+- Some English and Italian wording in `src/variants.js` came from [WhosApp](https://github.com/Bugged-Out-unisa/WhosApp) (GPL-3).
 
 ## License
 

@@ -1,8 +1,8 @@
-import languages from './languages.js'
+import variants from './variants.js'
 import { attachedWords, omittedEnd, omittedType } from './phrasebook.js'
 
-// Builds the parser's patterns from the wording in languages.js.
-const all = Object.values(languages)
+// Builds the parser's patterns from the wording in variants.js.
+const all = Object.values(variants)
 const list = (get) => [...new Set(all.flatMap((l) => get(l) || []))]
 const anyAttached = '(?:' + [...list((l) => l.media?.attached), ...attachedWords].join('|') + ')'
 const any = (get) => '(?:' + list(get).join('|') + ')'
@@ -55,10 +55,6 @@ export const selfPrefix = new RegExp(
       .join('|') +
     ')',
 )
-export function selfName(name, known) {
-  if (!isSelf(name)) return
-  return [...known].find((id) => id.toLowerCase() === name.toLowerCase()) ?? name
-}
 
 export const renameFrom = re('^' + any((l) => [...(l.from || []), ...(l.to || [])]) + '\\s+')
 export const renameTo = re('(?<=[”"\'»’])\\s+' + any((l) => l.to) + '\\s+(?=[“"\'«‘„])')

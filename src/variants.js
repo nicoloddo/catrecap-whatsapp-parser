@@ -1,4 +1,5 @@
-// WhatsApp system wording, one block per export language.
+// Hand-written patterns for WhatsApp's system wording and its variants, one block per export
+// language. Tried on every chat; phrases.js has the exact sentences of many more languages.
 //
 // Every phrase is a regular-expression fragment matched case-insensitively,
 // so write "(?:ha|hai) aggiunto" for variants. Leave out what you don't know:

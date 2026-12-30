@@ -1,14 +1,14 @@
-import { fileTitle, groupEvent, parseChat } from './src/index.js'
-import languages from './src/languages.js'
+import { fileTitle, lineReader, parseChat } from './src/index.js'
 import { headcount } from './src/phrasebook.js'
 import { attachment, nameList, others } from './src/rules.js'
+import variants from './src/variants.js'
 
 // What the parser offers: plain data in, plain data out. See README.md.
 
 // The words an export uses for its owner, e.g. “You”.
-const self = Object.values(languages).flatMap((l) => l.self)
+const self = Object.values(variants).flatMap((l) => l.self)
 
-// and: the joining words of the chat's language, when it isn't one of languages.js.
+// and: the joining words of the chat's language, when it isn't one of variants.js.
 function split(text, and) {
   for (const [i, word] of and.entries()) {
     // Without a space or comma around it the word may be part of a name.
@@ -30,17 +30,21 @@ function withNames(event) {
 }
 
 // The sentence can be the text alone, or start in what was read as the sender.
-const eventFrom = ({ by, text }) =>
-  withNames(groupEvent(text.replace(/^~\s*/, '')) ?? groupEvent(by + ': ' + text))
+const eventFrom = ({ by, text }, read) =>
+  withNames(read.event(text.replace(/^~\s*/, '')) ?? read.event(by + ': ' + text))
 
 export function parse({ text, fileName, order, groupName, now }) {
-  const chat = parseChat(text, fileName, order, groupName, now)
+  const read = lineReader()
+  const chat = parseChat(text, fileName, order, groupName, now, read)
   for (const m of chat.messages) {
     if (m.media) m.attachment = attachment(m.text)
-    const event = eventFrom(m)
+    const event = eventFrom(m, read)
     if (event) m.ifLog = event
   }
   return { ...chat, self, events: chat.events.map(withNames) }
 }
 export const suggestName = fileTitle
-export const eventsFrom = (messages) => messages.map(eventFrom)
+export function eventsFrom(messages) {
+  const read = lineReader()
+  return messages.map((m) => eventFrom(m, read))
+}

@@ -1,8 +1,8 @@
 import phrases from './phrases.js'
-import languages from './languages.js'
+import variants from './variants.js'
 
 // Turns the sentences in phrases.js into matchers and works out which language a chat's
-// system lines are in. languages.js still applies to every chat; this adds to it.
+// system lines are in. variants.js still applies to every chat; this adds to it.
 
 const quotes = '["“”„«»\'‘’「」]'
 const slot = /\{(\w+)\}/
@@ -225,8 +225,8 @@ export function phrasebook(codes) {
     'calls',
     'and',
   ].map(every)
-  // One name for you per chat, the one languages.js uses, so that you stay one member.
-  const you = codes.map((code) => languages[code]?.self?.[0]).find(Boolean) ?? 'You'
+  // One name for you per chat, the one variants.js uses, so that you stay one member.
+  const you = codes.map((code) => variants[code]?.self?.[0]).find(Boolean) ?? 'You'
   const name = (value) => value?.trim().replace(/^~\s*/, '')
   return {
     // A log line: { event } for a change to the group, { names } for any other notice.
